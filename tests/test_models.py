@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from scisearch.models import Document
+from scisearch.models import Document, SearchResult
 
 
 @pytest.fixture
@@ -43,3 +43,19 @@ def test_document_inequality(sample_document: Document) -> None:
     doc2 = replace(sample_document, id=2)
 
     assert doc1 != doc2
+
+
+def test_search_result_creation() -> None:
+    result = SearchResult(
+        document_id=1,
+        title="Raman spectroscopy",
+        path=Path("article.txt"),
+        snippet="Raman spectroscopy of zirconia.",
+        matched_terms=("raman", "zirconia"),
+    )
+
+    assert result.document_id == 1
+    assert result.title == "Raman spectroscopy"
+    assert result.path == Path("article.txt")
+    assert result.snippet == "Raman spectroscopy of zirconia."
+    assert result.matched_terms == ("raman", "zirconia")
