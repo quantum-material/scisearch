@@ -44,3 +44,26 @@ class InvertedIndex:
 
         self.remove_document(document.id)
         self.add_document(document)
+
+    def to_dict(self) -> dict[str, list[int]]:
+        """Convert the inverted index to a JSON-compatible dictionary."""
+        return {token: sorted(ids) for token, ids in sorted(self._index.items())}
+
+    @classmethod
+    def from_dict(
+        cls,
+        data: dict[str, list[int]],
+        document_ids: list[int],
+    ) -> "InvertedIndex":
+        """Restore the inverted and forward indexes."""
+        index = cls()
+
+        index._forward_index = {document_id: set() for document_id in document_ids}
+
+        for token, ids in data.items():
+            index._index[token] = set(ids)
+
+            for document_id in ids:
+                index._forward_index[document_id].add(token)
+
+        return index
